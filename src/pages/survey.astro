@@ -1,0 +1,17 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Take Survey">
+  <div id="survey-mount"></div>
+</Layout>
+
+<script>
+  import { h, render } from 'preact';
+  import SurveyRespondent from '../components/SurveyRespondent';
+
+  const params = new URLSearchParams(window.location.search);
+  const id = params.get('id');
+  const el = document.getElementById('survey-mount');
+  if (el) render(h(SurveyRespondent, { surveyId: id }), el);
+</script>

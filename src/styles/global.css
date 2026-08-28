@@ -1,0 +1,111 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Design tokens: light mode (warm-neutral off-white surface) ── */
+:root {
+  --tw-surface: 250 248 245;
+  --tw-surface-muted: 243 239 233;
+  --tw-surface-raised: 255 255 255;
+  --tw-fg: 26 24 21;
+  --tw-fg-muted: 107 101 96;
+  --tw-fg-subtle: 156 149 144;
+  --tw-accent: 198 80 41;
+  --tw-accent-fg: 255 255 255;
+  --tw-border: 229 224 218;
+
+  color-scheme: light;
+}
+
+/* ── Design tokens: dark mode ── */
+.dark {
+  --tw-surface: 26 24 21;
+  --tw-surface-muted: 36 34 32;
+  --tw-surface-raised: 45 42 39;
+  --tw-fg: 240 237 232;
+  --tw-fg-muted: 160 152 144;
+  --tw-fg-subtle: 107 101 96;
+  --tw-accent: 217 106 69;
+  --tw-accent-fg: 255 255 255;
+  --tw-border: 61 56 50;
+
+  color-scheme: dark;
+}
+
+/* ── Base ── */
+@layer base {
+  html {
+    font-family: 'Hanken Grotesk', sans-serif;
+    @apply bg-surface text-fg antialiased;
+  }
+
+  body {
+    @apply min-h-screen;
+  }
+
+  *:focus-visible {
+    @apply outline-2 outline-offset-2 outline-accent;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-display tracking-tight;
+  }
+
+  h1 { @apply text-2xl font-bold; }
+  h2 { @apply text-xl font-semibold; }
+  h3 { @apply text-lg font-semibold; }
+}
+
+/* ── Components ── */
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5
+           text-sm font-semibold transition-colors duration-150
+           focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent
+           disabled:opacity-50 disabled:cursor-not-allowed select-none;
+  }
+
+  .btn-primary {
+    @apply btn bg-accent text-accent-fg hover:brightness-110 active:brightness-90;
+  }
+
+  .btn-secondary {
+    @apply btn border border-border bg-surface-raised text-fg
+           hover:bg-surface-muted active:bg-surface;
+  }
+
+  .btn-ghost {
+    @apply btn text-fg-muted hover:bg-surface-muted hover:text-fg active:bg-surface;
+  }
+
+  .btn-danger {
+    @apply btn bg-red-600 text-white hover:bg-red-700 active:bg-red-800;
+  }
+
+  .btn-sm {
+    @apply px-3 py-1.5 text-xs;
+  }
+
+  .input {
+    @apply w-full rounded-lg border border-border bg-surface-raised px-3.5 py-2.5
+           text-sm text-fg placeholder:text-fg-subtle
+           focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent
+           transition-colors duration-150;
+  }
+
+  .label {
+    @apply block text-sm font-medium text-fg mb-1.5;
+  }
+
+  .card {
+    @apply rounded-xl border border-border bg-surface-raised p-5;
+  }
+
+  .badge {
+    @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium;
+  }
+
+  .divider {
+    @apply border-t border-border;
+  }
+}

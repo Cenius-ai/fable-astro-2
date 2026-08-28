@@ -1,0 +1,17 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Survey Results">
+  <div id="results-mount"></div>
+</Layout>
+
+<script>
+  import { h, render } from 'preact';
+  import ChartsSummary from '../components/ChartsSummary';
+
+  const params = new URLSearchParams(window.location.search);
+  const id = params.get('id');
+  const el = document.getElementById('results-mount');
+  if (el) render(h(ChartsSummary, { surveyId: id }), el);
+</script>

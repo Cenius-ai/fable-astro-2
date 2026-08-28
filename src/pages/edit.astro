@@ -1,0 +1,17 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Edit Survey">
+  <div id="edit-mount"></div>
+</Layout>
+
+<script>
+  import { h, render } from 'preact';
+  import SurveyForm from '../components/SurveyForm';
+
+  const params = new URLSearchParams(window.location.search);
+  const id = params.get('id');
+  const el = document.getElementById('edit-mount');
+  if (el) render(h(SurveyForm, { editId: id }), el);
+</script>

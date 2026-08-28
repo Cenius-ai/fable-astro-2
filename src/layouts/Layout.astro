@@ -1,0 +1,66 @@
+---
+import '@fontsource/hanken-grotesk/400.css';
+import '@fontsource/hanken-grotesk/500.css';
+import '@fontsource/hanken-grotesk/600.css';
+import '@fontsource/hanken-grotesk/700.css';
+import '../styles/global.css';
+import ThemeToggle from '../components/ThemeToggle';
+
+export interface Props {
+  title: string;
+  description?: string;
+}
+const { title, description } = Astro.props;
+---
+<!doctype html>
+<html lang="en" class="">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description ?? 'Fable — customer feedback survey builder. Create surveys, collect responses, and analyze results.'} />
+    <title>{title} — Fable</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <!-- Prevent theme flash: apply stored theme before paint -->
+    <script is:inline>
+      (function() {
+        try {
+          var t = localStorage.getItem('fable_theme');
+          if (t === 'dark') document.documentElement.classList.add('dark');
+          else if (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)
+            document.documentElement.classList.add('dark');
+        } catch(e) {}
+      })();
+    </script>
+  </head>
+  <body class="min-h-screen bg-surface text-fg font-body">
+    <!-- Header -->
+    <header class="sticky top-0 z-30 border-b border-border bg-surface/90 backdrop-blur-sm">
+      <div class="mx-auto flex max-w-4xl items-center justify-between px-4 py-3 sm:px-6">
+        <a href="/" class="flex items-center gap-2 text-xl font-bold text-fg no-underline tracking-tight">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="28" height="28" rx="6" fill="rgb(var(--tw-accent))" />
+            <path d="M8 10h12M8 14h8M8 18h10" stroke="white" stroke-width="2" stroke-linecap="round" />
+          </svg>
+          Fable
+        </a>
+        <nav class="flex items-center gap-1 sm:gap-2" aria-label="Main">
+          <a href="/" class="btn-ghost btn-sm rounded-lg">Dashboard</a>
+          <a href="/create" class="btn-primary btn-sm rounded-lg">New Survey</a>
+          <ThemeToggle client:load />
+        </nav>
+      </div>
+    </header>
+
+    <!-- Main -->
+    <main class="mx-auto max-w-4xl px-4 py-6 sm:px-6 sm:py-8">
+      <slot />
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-border mt-auto">
+      <div class="mx-auto max-w-4xl px-4 py-6 sm:px-6 text-center text-xs text-fg-subtle">
+        Fable — a customer feedback survey tool. Built with Astro &amp; Preact.
+      </div>
+    </footer>
+  </body>
+</html>

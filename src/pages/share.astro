@@ -1,0 +1,17 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Share Survey">
+  <div id="share-mount"></div>
+</Layout>
+
+<script>
+  import { h, render } from 'preact';
+  import ShareLink from '../components/ShareLink';
+
+  const params = new URLSearchParams(window.location.search);
+  const id = params.get('id');
+  const el = document.getElementById('share-mount');
+  if (el) render(h(ShareLink, { surveyId: id }), el);
+</script>
