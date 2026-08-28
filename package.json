@@ -1,0 +1,30 @@
+{
+  "name": "fable",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Fable — customer feedback survey / form builder. Astro + Preact + Chart.js + Tailwind CSS.",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev --host 0.0.0.0 --port ${PORT:-4321}",
+    "start": "astro dev --host 0.0.0.0 --port ${PORT:-4321}",
+    "build": "astro check && astro build",
+    "preview": "astro preview --host 0.0.0.0 --port ${PORT:-4321}"
+  },
+  "dependencies": {
+    "@astrojs/node": "^8.3.4",
+    "@astrojs/preact": "^3.5.4",
+    "@fontsource/hanken-grotesk": "^5.1.1",
+    "astro": "^4.16.18",
+    "chart.js": "^4.4.7",
+    "preact": "^10.24.3"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.4",
+    "@astrojs/tailwind": "^5.1.4",
+    "@types/chart.js": "^2.9.41",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5.6.3"
+  }
+}
