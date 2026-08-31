@@ -94,7 +94,7 @@ _Full guide: [`USAGE.md`](USAGE.md)_
 
 ## Architecture
 
-Run `./install.sh` once to install packages and populate demo data — the app is ready to use immediately after. The Astro codebase (55 files) is self-contained — no external services needed to evaluate it. Top-level layout: `public/`, `src/`. For environment-specific setup, see [`INSTALL.md`](INSTALL.md).
+Run `./install.sh` once to install packages and populate demo data — the app is ready to use immediately after. The Astro codebase (44 files) is self-contained — no external services needed to evaluate it. Top-level layout: `public/`, `src/`. For environment-specific setup, see [`INSTALL.md`](INSTALL.md).
 
 ## FAQ
 
